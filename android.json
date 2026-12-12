@@ -3,7 +3,7 @@
   "platform": "android",
   "version": "2.1",
   "build": 22,
-  "notes": "- 新增自动检查更新和设置页手动检查更新。\n- 按版本号、build 顺序比较；首位大版本升级必须更新，其余更新可忽略。\n- 更新弹窗显示 Release 更新说明，点击即可下载对应系统的安装包。\n- 安卓自动选择匹配设备架构的 APK；iOS 提供无签名 IPA。",
+  "notes": "本次更新：\n\n- 新增每天自动检查更新，以及设置页“检查更新”。\n- 先比较完整版本号，再比较 build；首位大版本升级必须更新，普通版本可以稍后更新或忽略。\n- 更新弹窗显示 Release 更新说明，点击“下载 APK”直接下载适合设备架构的安装包。\n\n沿用原版固定签名，可覆盖安装。按架构分别提供 APK，普通手机选 arm64-v8a，旧款 32 位设备选 armeabi-v7a，x86_64 用于对应架构设备或模拟器。\n",
   "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/android-v2.1-build22",
   "downloads": [
     {
