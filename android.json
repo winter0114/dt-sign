@@ -2,25 +2,25 @@
   "schema": 1,
   "platform": "android",
   "version": "2.1",
-  "build": 22,
-  "notes": "本次更新：\n\n- 新增每天自动检查更新，以及设置页“检查更新”。\n- 先比较完整版本号，再比较 build；首位大版本升级必须更新，普通版本可以稍后更新或忽略。\n- 更新弹窗显示 Release 更新说明，点击“下载 APK”直接下载适合设备架构的安装包。\n\n沿用原版固定签名，可覆盖安装。按架构分别提供 APK，普通手机选 arm64-v8a，旧款 32 位设备选 armeabi-v7a，x86_64 用于对应架构设备或模拟器。\n",
-  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/android-v2.1-build22",
+  "build": 23,
+  "notes": "- 设置页简化为单独的“检查更新”按钮。\n- 检查更新增加 GitHub 官方 API、ghfast.top 和 gh-proxy.com 镜像备用通道，连接失败时自动切换。\n- 下载默认沿用检查成功的线路，更新弹窗可切换 GitHub 直连或两个镜像节点，直接打开安装包下载。\n\niOS 提供无签名 IPA；安卓沿用原签名，按设备架构分别提供 APK。",
+  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/android-v2.1-build23",
   "downloads": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.1-build22/SubwaySign-Android-v2.1-build22-arm64-v8a.apk",
-      "sha256": "a7cfae09ec2f94dd06240b8b7f87cd73b0d9002c69d4b8a71eb0ff179573a6d3"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.1-build23/SubwaySign-Android-v2.1-build23-arm64-v8a.apk",
+      "sha256": "c253ade3ba3c427d407997a4eaa8d39cbb035c4192da87245568535ea342bfed"
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.1-build22/SubwaySign-Android-v2.1-build22-armeabi-v7a.apk",
-      "sha256": "9b945ed6ed0405789cce0697fb0683c119db31c90535dfcf45f95c73cddde6f0"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.1-build23/SubwaySign-Android-v2.1-build23-armeabi-v7a.apk",
+      "sha256": "7bee6448afdef4d602350f55e6954f098805d5dcc98a01c5cf5515f5ef837936"
     },
     {
       "abi": "x86_64",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.1-build22/SubwaySign-Android-v2.1-build22-x86_64.apk",
-      "sha256": "a303839417d140626001647b14cc0422fd0febca374d4b7aada12bf4bccc0d6c"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.1-build23/SubwaySign-Android-v2.1-build23-x86_64.apk",
+      "sha256": "262e50cdda8d6711682ba8e5d4ca435ee33bf9670c33ab77f9997fca1ace186f"
     }
   ],
-  "publishedAt": "2026-12-12T05:49:11.957498+00:00"
+  "publishedAt": "2026-12-12T06:14:16.244659+00:00"
 }
