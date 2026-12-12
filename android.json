@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "platform": "android",
+  "version": "2.1",
+  "build": 22,
+  "notes": "- 新增自动检查更新和设置页手动检查更新。\n- 按版本号、build 顺序比较；首位大版本升级必须更新，其余更新可忽略。\n- 更新弹窗显示 Release 更新说明，点击即可下载对应系统的安装包。\n- 安卓自动选择匹配设备架构的 APK；iOS 提供无签名 IPA。",
+  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/android-v2.1-build22",
+  "downloads": [
+    {
+      "abi": "arm64-v8a",
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.1-build22/SubwaySign-Android-v2.1-build22-arm64-v8a.apk",
+      "sha256": "a7cfae09ec2f94dd06240b8b7f87cd73b0d9002c69d4b8a71eb0ff179573a6d3"
+    },
+    {
+      "abi": "armeabi-v7a",
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.1-build22/SubwaySign-Android-v2.1-build22-armeabi-v7a.apk",
+      "sha256": "9b945ed6ed0405789cce0697fb0683c119db31c90535dfcf45f95c73cddde6f0"
+    },
+    {
+      "abi": "x86_64",
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.1-build22/SubwaySign-Android-v2.1-build22-x86_64.apk",
+      "sha256": "a303839417d140626001647b14cc0422fd0febca374d4b7aada12bf4bccc0d6c"
+    }
+  ],
+  "publishedAt": "2026-12-12T05:49:11.957498+00:00"
+}
