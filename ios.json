@@ -1,16 +1,16 @@
 {
   "schema": 1,
   "platform": "ios",
-  "version": "1.4",
-  "build": 34,
-  "notes": "本次更新：\n\n- 值守码页支持下拉刷新值守计划，登录过期时自动重新登录。\n- 查询失败保留原计划，防止刷新时重复请求或误提交签到。\n- 底部姓名与计划显示更紧凑，减少分隔线和多余间距。\n\niOS 为无签名 IPA，保留 iOS 15 支持及 iOS 26 原生 Liquid Glass。安卓沿用固定签名，并按架构提供独立 APK，普通手机选 arm64-v8a。",
-  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/v1.4-build34",
+  "version": "1.5",
+  "build": 35,
+  "notes": "- 新增自动检查更新和设置页手动检查更新。\n- 按版本号、build 顺序比较；首位大版本升级必须更新，其余更新可忽略。\n- 更新弹窗显示 Release 更新说明，点击即可下载对应系统的安装包。\n- 安卓自动选择匹配设备架构的 APK；iOS 提供无签名 IPA。",
+  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/v1.5-build35",
   "downloads": [
     {
       "abi": "ios",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/v1.4-build34/Sign-v1.4-build34-unsigned.ipa",
-      "sha256": "4f1ab846e6fc1d6a1356111997991e4effa2fb1780849331cc0f3c112258e37c"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/v1.5-build35/Sign-v1.5-build35-unsigned.ipa",
+      "sha256": "a0d5a9a6e7257ee7956c2b65c57f5c0207fc7f7ab5f5c1d03a0b28c3b385b97f"
     }
   ],
-  "publishedAt": "2026-12-12T05:40:39.110751+00:00"
+  "publishedAt": "2026-12-12T05:47:52.575431+00:00"
 }
