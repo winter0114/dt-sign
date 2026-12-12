@@ -1,0 +1,26 @@
+name: Publish installation packages and update feed
+on:
+  push:
+    branches: ['updates/**']
+  release:
+    types: [edited]
+permissions:
+  contents: write
+concurrency:
+  group: public-update-feed
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publish packages and update information
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          EDITED_TAG: ${{ github.event.release.tag_name }}
+        run: python3 .github/scripts/publish.py
