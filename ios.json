@@ -2,15 +2,15 @@
   "schema": 1,
   "platform": "ios",
   "version": "1.5",
-  "build": 35,
-  "notes": "本次更新：\n\n- 新增每天自动检查更新，以及设置页“检查更新”。\n- 先比较完整版本号，再比较 build；首位大版本升级必须更新，普通版本可以稍后更新或忽略。\n- 更新弹窗显示 Release 更新说明，点击“下载 IPA”直接下载安装包。\n\n无签名 IPA，包含倒班日历小组件。最低支持 iOS 15，iOS 26 及以上保留原生 Liquid Glass。\n",
-  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/v1.5-build35",
+  "build": 36,
+  "notes": "- 设置页简化为单独的“检查更新”按钮。\n- 检查更新增加 GitHub 官方 API、ghfast.top 和 gh-proxy.com 镜像备用通道，连接失败时自动切换。\n- 下载默认沿用检查成功的线路，更新弹窗可切换 GitHub 直连或两个镜像节点，直接打开安装包下载。\n\niOS 提供无签名 IPA；安卓沿用原签名，按设备架构分别提供 APK。",
+  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/v1.5-build36",
   "downloads": [
     {
       "abi": "ios",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/v1.5-build35/Sign-v1.5-build35-unsigned.ipa",
-      "sha256": "a0d5a9a6e7257ee7956c2b65c57f5c0207fc7f7ab5f5c1d03a0b28c3b385b97f"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/v1.5-build36/Sign-v1.5-build36-unsigned.ipa",
+      "sha256": "bfe56bf9b4b0cf2fb23b1870bea7a569fc090690c53516707118e6205e5c633f"
     }
   ],
-  "publishedAt": "2026-12-12T05:47:52.575431+00:00"
+  "publishedAt": "2026-12-12T06:14:35.357344+00:00"
 }
