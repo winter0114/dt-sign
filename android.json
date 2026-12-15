@@ -2,25 +2,25 @@
   "schema": 1,
   "platform": "android",
   "version": "2.1",
-  "build": 23,
-  "notes": "- 设置页简化为单独的“检查更新”按钮。\n- 检查更新增加 GitHub 官方 API、ghfast.top 和 gh-proxy.com 镜像备用通道，连接失败时自动切换。\n- 下载默认沿用检查成功的线路，更新弹窗可切换 GitHub 直连或两个镜像节点，直接打开安装包下载。\n\niOS 提供无签名 IPA；安卓沿用原签名，按设备架构分别提供 APK。",
-  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/android-v2.1-build23",
+  "build": 24,
+  "notes": "- 检查更新、更新说明和安装包下载改用 Gitee，改善国内访问体验。\n- 支持在应用内下载安装包、查看进度、取消及重试，校验完成后可分享给安装工具更新。\n- 轨脉通根据服务器返回的 upstream_domain 自动使用最新入口换取 Cookie，入口变化时重新获取会话。\n\niOS 提供无签名 IPA；安卓沿用原签名，按设备架构分别提供 APK。",
+  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/android-v2.1-build24",
   "downloads": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.1-build23/SubwaySign-Android-v2.1-build23-arm64-v8a.apk",
-      "sha256": "c253ade3ba3c427d407997a4eaa8d39cbb035c4192da87245568535ea342bfed"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.1-build24/SubwaySign-Android-v2.1-build24-arm64-v8a.apk",
+      "sha256": "8d03c5617ee98a9d9e10bdd5461a63894a08566e28256b18844c12ffd084e1e8"
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.1-build23/SubwaySign-Android-v2.1-build23-armeabi-v7a.apk",
-      "sha256": "7bee6448afdef4d602350f55e6954f098805d5dcc98a01c5cf5515f5ef837936"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.1-build24/SubwaySign-Android-v2.1-build24-armeabi-v7a.apk",
+      "sha256": "994e8d41c003858a32bf873a8d0e49ad150f23f9a9f807d410df5f4dfb29fbeb"
     },
     {
       "abi": "x86_64",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.1-build23/SubwaySign-Android-v2.1-build23-x86_64.apk",
-      "sha256": "262e50cdda8d6711682ba8e5d4ca435ee33bf9670c33ab77f9997fca1ace186f"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.1-build24/SubwaySign-Android-v2.1-build24-x86_64.apk",
+      "sha256": "1e6f01011bc1e916a4253516379e729449e789086601519d60f4f9b783e2c8a1"
     }
   ],
-  "publishedAt": "2026-12-12T06:14:16.244659+00:00"
+  "publishedAt": "2026-12-15T19:32:51.466453+00:00"
 }
