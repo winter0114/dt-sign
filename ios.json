@@ -2,15 +2,15 @@
   "schema": 1,
   "platform": "ios",
   "version": "1.5",
-  "build": 36,
-  "notes": "- 设置页简化为单独的“检查更新”按钮。\n- 检查更新增加 GitHub 官方 API、ghfast.top 和 gh-proxy.com 镜像备用通道，连接失败时自动切换。\n- 下载默认沿用检查成功的线路，更新弹窗可切换 GitHub 直连或两个镜像节点，直接打开安装包下载。\n\niOS 提供无签名 IPA；安卓沿用原签名，按设备架构分别提供 APK。",
-  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/v1.5-build36",
+  "build": 37,
+  "notes": "- 检查更新、更新说明和安装包下载改用 Gitee，改善国内访问体验。\n- 支持在应用内下载安装包、查看进度、取消及重试，校验完成后可分享给安装工具更新。\n- 轨脉通根据服务器返回的 upstream_domain 自动使用最新入口换取 Cookie，入口变化时重新获取会话。\n\niOS 提供无签名 IPA；安卓沿用原签名，按设备架构分别提供 APK。",
+  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/v1.5-build37",
   "downloads": [
     {
       "abi": "ios",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/v1.5-build36/Sign-v1.5-build36-unsigned.ipa",
-      "sha256": "bfe56bf9b4b0cf2fb23b1870bea7a569fc090690c53516707118e6205e5c633f"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/v1.5-build37/Sign-v1.5-build37-unsigned.ipa",
+      "sha256": "839afd61f02a8c7c5fd3802606b43a61acd76fe0fb2a30057b98c11c7f85fe62"
     }
   ],
-  "publishedAt": "2026-12-12T06:14:35.357344+00:00"
+  "publishedAt": "2026-12-15T19:30:57.944904+00:00"
 }
