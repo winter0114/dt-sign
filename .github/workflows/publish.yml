@@ -4,6 +4,7 @@ on:
     branches: ['updates/**']
   release:
     types: [edited]
+  workflow_dispatch:
 permissions:
   contents: write
 concurrency:
@@ -18,9 +19,18 @@ jobs:
         with:
           fetch-depth: 0
       - name: Publish packages and update information
+        if: github.event_name != 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           EVENT: ${{ github.event_name }}
           EDITED_TAG: ${{ github.event.release.tag_name }}
         run: python3 .github/scripts/publish.py
+      - name: Install Gitee publisher dependency
+        run: python3 -m pip install 'requests>=2.32,<3'
+      - name: Synchronize releases and updates to Gitee
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+        run: python3 .github/scripts/sync-gitee.py
