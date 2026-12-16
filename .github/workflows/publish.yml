@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    runs-on: ubuntu-24.04
+    runs-on: macos-15-intel
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -26,6 +26,9 @@ jobs:
           EVENT: ${{ github.event_name }}
           EDITED_TAG: ${{ github.event.release.tag_name }}
         run: python3 .github/scripts/publish.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Install Gitee publisher dependency
         run: python3 -m pip install 'requests>=2.32,<3'
       - name: Synchronize releases and updates to Gitee
