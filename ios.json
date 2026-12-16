@@ -2,15 +2,15 @@
   "schema": 1,
   "platform": "ios",
   "version": "1.5",
-  "build": 37,
-  "notes": "- 检查更新、更新说明和安装包下载改用 Gitee，改善国内访问体验。\n- 支持在应用内下载安装包、查看进度、取消及重试，校验完成后可分享给安装工具更新。\n- 轨脉通根据服务器返回的 upstream_domain 自动使用最新入口换取 Cookie，入口变化时重新获取会话。\n\niOS 提供无签名 IPA；安卓沿用原签名，按设备架构分别提供 APK。",
-  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/v1.5-build37",
+  "build": 38,
+  "notes": "- 每次打开应用或从后台返回前台时自动检查更新，取消每日检查与失败等待限制。\n- 保留忽略普通更新的功能；忽略后该版本不再自动提醒，手动检查仍可查看。首位大版本更新仍需安装后继续使用。\n- 安卓下载完成后可点击“立即安装”打开系统安装器，首次引导授权，返回后继续安装；同时保留分享安装包。\n- 保留 Gitee 更新与应用内下载、进度、取消重试和安装包校验。\n\niOS 提供无签名 IPA；安卓沿用原签名，按设备架构分别提供 APK。",
+  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/v1.5-build38",
   "downloads": [
     {
       "abi": "ios",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/v1.5-build37/Sign-v1.5-build37-unsigned.ipa",
-      "sha256": "839afd61f02a8c7c5fd3802606b43a61acd76fe0fb2a30057b98c11c7f85fe62"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/v1.5-build38/Sign-v1.5-build38-unsigned.ipa",
+      "sha256": "bfbd9ba634b15c01ba124a36b7270807780b7a024ffd7cf50526503a4268906c"
     }
   ],
-  "publishedAt": "2026-12-15T19:30:57.944904+00:00"
+  "publishedAt": "2026-12-16T04:06:59.308229+00:00"
 }
