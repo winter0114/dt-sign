@@ -48,6 +48,9 @@ class Gitee:
                 time.sleep(3 * (attempt + 1))
 
     def _request(self, method, path, *, data=None, files=None, optional=False):
+        if files:
+            assert method == 'POST' and data is None and not optional
+            return self._upload(path, files['file'])
         # Never follow an authenticated request to another host or log its URL.
         params = {'access_token': self.token} if method == 'GET' else None
         payload = dict(data or {})
@@ -71,6 +74,34 @@ class Gitee:
                 raise RuntimeError(f'Gitee {method} {path}: invalid JSON response') from None
         finally:
             response.close()
+
+    def _upload(self, path, file):
+        name, upload = file
+        # Use curl's TLS/HTTP transport for uploads; keep credentials off argv/logs.
+        with tempfile.TemporaryDirectory(prefix='sign-gitee-response-') as folder:
+            body = Path(folder, 'response.json')
+            config = '\n'.join([
+                'silent', 'show-error', 'proto = "=https"',
+                'connect-timeout = 20', 'max-time = 300',
+                'url = ' + json.dumps(API + path),
+                'form-string = ' + json.dumps('access_token=' + self.token),
+                'form = ' + json.dumps('file=@' + str(upload.name) + ';filename=' + name),
+                'output = ' + json.dumps(str(body)), 'write-out = "%{http_code}"',
+            ]) + '\n'
+            result = subprocess.run(['curl', '--config', '-'], input=config, text=True, capture_output=True)
+            if result.returncode:
+                raise GiteeTemporaryError(f'Gitee POST {path}: upload connection error (curl {result.returncode})')
+            status = result.stdout.strip()
+            if status == '429' or status.startswith('5'):
+                raise GiteeTemporaryError(f'Gitee POST {path}: HTTP {status}')
+            if status not in ('200', '201'):
+                raise RuntimeError(f'Gitee POST {path}: HTTP {status}')
+            if not body.is_file() or body.stat().st_size > 100_000:
+                raise RuntimeError(f'Gitee POST {path}: invalid response size')
+            try:
+                return json.loads(body.read_text())
+            except ValueError:
+                raise RuntimeError(f'Gitee POST {path}: invalid JSON response') from None
 
 
 def upload_package(client, rid, name, package):
