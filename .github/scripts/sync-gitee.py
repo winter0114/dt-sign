@@ -79,11 +79,18 @@ class Gitee:
         # Use curl's TLS/HTTP transport for writes; keep credentials off argv/logs.
         with tempfile.TemporaryDirectory(prefix='sign-gitee-response-') as folder:
             body = Path(folder, 'response.json')
-            fields = dict(data or {}, access_token=self.token)
+            fields = dict(data or {})
+            endpoint = API + path
+            if files:
+                # Authenticate before streaming a large multipart body.
+                assert '?' not in path
+                endpoint += '?access_token=' + quote(self.token, safe='')
+            else:
+                fields['access_token'] = self.token
             options = [
                 'silent', 'show-error', 'proto = "=https"',
                 'connect-timeout = 20', 'max-time = 300',
-                'url = ' + json.dumps(API + path),
+                'url = ' + json.dumps(endpoint),
                 'request = ' + json.dumps(method),
                 'output = ' + json.dumps(str(body)), 'write-out = "%{http_code}"',
             ]
@@ -165,6 +172,7 @@ def sync(platform):
     tag = f'{"android-" if platform == "android" else ""}v{info["version"]}-build{info["build"]}'
     assert info['releaseURL'] == f'https://github.com/{GITHUB_REPO}/releases/tag/{tag}'
     assert len(info['notes']) <= 20000
+    print(f'Gitee {platform}: checking {tag}', flush=True)
     client = Gitee()
     remote = client.api('GET', '/contents/' + platform + '.json', optional=True)
     if remote:
@@ -198,10 +206,12 @@ def sync(platform):
                 package = Path(temporary) / name
                 assert hashlib.sha256(package.read_bytes()).hexdigest() == item['sha256'].lower()
                 assert package.stat().st_size <= 100 * 1024 * 1024, 'Gitee attachment exceeds 100 MiB'
+                print(f'Gitee {platform}: uploading {name} ({package.stat().st_size} bytes)', flush=True)
                 asset = upload_package(client, rid, name, package)
             aid = asset['id']
             assert type(aid) is int and aid > 0
             url = f'{API}/releases/{rid}/attach_files/{aid}/download'
+            print(f'Gitee {platform}: verifying public download for {name}', flush=True)
             verify_public(url, item['sha256'])
             downloads.append(dict(abi=item['abi'], url=url, sha256=item['sha256']))
     info['releaseURL'] = f'https://gitee.com/{GITEE_REPO}/releases/tag/{tag}'
@@ -221,7 +231,7 @@ def sync(platform):
     if remote:
         payload['sha'] = remote['sha']
     client.api('PUT' if remote else 'POST', f'/contents/{platform}.json', data=payload)
-    print(f'Gitee {platform}: synchronized {tag}; public downloads verified')
+    print(f'Gitee {platform}: synchronized {tag}; public downloads verified', flush=True)
 
 
 if __name__ == '__main__':
