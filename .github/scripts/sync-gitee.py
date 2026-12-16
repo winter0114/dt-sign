@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
+import time
 from urllib.parse import quote, urlparse
 
 import requests
@@ -27,12 +28,26 @@ def version_key(info):
     return parts + (0,) * (4 - len(parts)) + (info['build'],)
 
 
+class GiteeTemporaryError(RuntimeError):
+    pass
+
+
 class Gitee:
     def __init__(self):
         self.token = os.environ['GITEE_TOKEN']
         assert self.token, 'GITEE_TOKEN is not configured'
 
     def api(self, method, path, *, data=None, files=None, optional=False):
+        for attempt in range(3):
+            try:
+                return self._request(method, path, data=data, files=files, optional=optional)
+            except GiteeTemporaryError:
+                # Uploads must be checked for a saved attachment before retrying.
+                if method != 'GET' or attempt == 2:
+                    raise
+                time.sleep(3 * (attempt + 1))
+
+    def _request(self, method, path, *, data=None, files=None, optional=False):
         # Never follow an authenticated request to another host or log its URL.
         params = {'access_token': self.token} if method == 'GET' else None
         payload = dict(data or {})
@@ -41,13 +56,39 @@ class Gitee:
         try:
             response = requests.request(method, API + path, params=params, data=payload or None,
                                         files=files, timeout=(20, 300), allow_redirects=False)
-        except requests.RequestException:
-            raise RuntimeError(f'Gitee {method} {path}: network error') from None
-        if optional and response.status_code == 404:
-            return None
-        if response.status_code not in (200, 201):
-            raise RuntimeError(f'Gitee {method} {path}: HTTP {response.status_code}')
-        return response.json()
+        except requests.RequestException as error:
+            raise GiteeTemporaryError(f'Gitee {method} {path}: network error ({type(error).__name__})') from None
+        try:
+            if optional and response.status_code == 404:
+                return None
+            if response.status_code == 429 or response.status_code >= 500:
+                raise GiteeTemporaryError(f'Gitee {method} {path}: HTTP {response.status_code}')
+            if response.status_code not in (200, 201):
+                raise RuntimeError(f'Gitee {method} {path}: HTTP {response.status_code}')
+            try:
+                return response.json()
+            except ValueError:
+                raise RuntimeError(f'Gitee {method} {path}: invalid JSON response') from None
+        finally:
+            response.close()
+
+
+def upload_package(client, rid, name, package):
+    for attempt in range(3):
+        try:
+            # A failed request may have consumed the file; reopen for each attempt.
+            with package.open('rb') as upload:
+                return client.api('POST', f'/releases/{rid}/attach_files', files={'file': (name, upload)})
+        except GiteeTemporaryError:
+            # A timeout can occur after the server stored the complete attachment.
+            assets = client.api('GET', f'/releases/{rid}/attach_files?per_page=100')
+            saved = next((asset for asset in assets if asset['name'] == name), None)
+            if saved:
+                return saved
+            if attempt == 2:
+                raise
+            print(f'Gitee attachment upload interrupted; retry {attempt + 2}/3', flush=True)
+            time.sleep(3 * (attempt + 1))
 
 
 def verify_public(url, expected, destination=None):
@@ -119,8 +160,7 @@ def sync(platform):
                 package = Path(temporary) / name
                 assert hashlib.sha256(package.read_bytes()).hexdigest() == item['sha256'].lower()
                 assert package.stat().st_size <= 100 * 1024 * 1024, 'Gitee attachment exceeds 100 MiB'
-                with package.open('rb') as upload:
-                    asset = client.api('POST', f'/releases/{rid}/attach_files', files={'file': (name, upload)})
+                asset = upload_package(client, rid, name, package)
             aid = asset['id']
             assert type(aid) is int and aid > 0
             url = f'{API}/releases/{rid}/attach_files/{aid}/download'

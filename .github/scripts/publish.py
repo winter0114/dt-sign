@@ -87,7 +87,8 @@ def publish():
     branch = os.environ['GITHUB_REF_NAME']
     commit_feed(platform, info)
     # Packages live in Release assets; remove the temporary upload branch.
-    command('git', 'push', 'origin', '--delete', branch)
+    if command('git', 'ls-remote', '--heads', 'origin', f'refs/heads/{branch}'):
+        command('git', 'push', 'origin', '--delete', branch)
 
 
 def sync_notes():
