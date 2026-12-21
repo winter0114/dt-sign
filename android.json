@@ -1,26 +1,26 @@
 {
   "schema": 1,
   "platform": "android",
-  "version": "2.1",
-  "build": 25,
-  "notes": "- 每次打开应用或从后台返回前台时自动检查更新，取消每日检查与失败等待限制。\n- 保留忽略普通更新的功能；忽略后该版本不再自动提醒，手动检查仍可查看。首位大版本更新仍需安装后继续使用。\n- 安卓下载完成后可点击“立即安装”打开系统安装器，首次引导授权，返回后继续安装；同时保留分享安装包。\n- 保留 Gitee 更新与应用内下载、进度、取消重试和安装包校验。\n\niOS 提供无签名 IPA；安卓沿用原签名，按设备架构分别提供 APK。",
-  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/android-v2.1-build25",
+  "version": "2.2",
+  "build": 26,
+  "notes": "- 打卡页面新增补卡，可用滚轮选择年月日时分秒；每次打开默认当前时间。所选时间仅用于本次补卡，普通打卡仍使用当前时间。\n- 安卓重构定时任务，增加独立闹钟、断网恢复、重启恢复及执行记录，支持暂停、恢复和重新安排。\n- 安卓定时任务不提前执行；错过后可在 10 分钟内补执行，超时显示已错过。已提交但结果不明确时提示核对记录，避免重复签到。\n- 安卓采用执行期间的短时前台服务与唤醒锁，提供精确闹钟、通知和后台运行权限入口。请按提示授权；系统强行停止或厂商限制仍可能影响执行。\n- 优化安卓导航、卡片、按钮、弹窗及定时任务页面。\n- 保留 Gitee 检查更新、应用内下载和安装包校验。\n\niOS 提供无签名 IPA；安卓沿用原签名，按设备架构分别提供 APK。",
+  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/android-v2.2-build26",
   "downloads": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.1-build25/SubwaySign-Android-v2.1-build25-arm64-v8a.apk",
-      "sha256": "6dd43ad27daf3335cc1abc6d14cea05784077c92fa5fae1b5979fc8779ccb5f6"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build26/SubwaySign-Android-v2.2-build26-arm64-v8a.apk",
+      "sha256": "014cea270308a0eeed6b2089ccbc2b586f04de7c49846a27e386cc8524551ade"
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.1-build25/SubwaySign-Android-v2.1-build25-armeabi-v7a.apk",
-      "sha256": "8010dbdcf89e2270956b61a555cec591c9f89c2526ffb3c4d3098570b44c67f6"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build26/SubwaySign-Android-v2.2-build26-armeabi-v7a.apk",
+      "sha256": "907aafb539ed140cb7ece9317f1f83d402dcc548c7044c156df4f7b7e237c631"
     },
     {
       "abi": "x86_64",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.1-build25/SubwaySign-Android-v2.1-build25-x86_64.apk",
-      "sha256": "9b5ce8d51091f0ee713058a2eca1fdb061a5d5a2d56e4fd7e2e7706896d6c41e"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build26/SubwaySign-Android-v2.2-build26-x86_64.apk",
+      "sha256": "25e8b66494f41a0b24a96d8be4fddf0d71dfbcbc6bcc01a96d2e6209f5410717"
     }
   ],
-  "publishedAt": "2026-12-16T04:07:53.881177+00:00"
+  "publishedAt": "2026-12-21T05:58:37.031164+00:00"
 }
