@@ -2,15 +2,15 @@
   "schema": 1,
   "platform": "ios",
   "version": "1.6",
-  "build": 39,
-  "notes": "- 打卡页面新增补卡，可用滚轮选择年月日时分秒；每次打开默认当前时间。所选时间仅用于本次补卡，普通打卡仍使用当前时间。\n- 安卓重构定时任务，增加独立闹钟、断网恢复、重启恢复及执行记录，支持暂停、恢复和重新安排。\n- 安卓定时任务不提前执行；错过后可在 10 分钟内补执行，超时显示已错过。已提交但结果不明确时提示核对记录，避免重复签到。\n- 安卓采用执行期间的短时前台服务与唤醒锁，提供精确闹钟、通知和后台运行权限入口。请按提示授权；系统强行停止或厂商限制仍可能影响执行。\n- 优化安卓导航、卡片、按钮、弹窗及定时任务页面。\n- 保留 Gitee 检查更新、应用内下载和安装包校验。\n\niOS 提供无签名 IPA；安卓沿用原签名，按设备架构分别提供 APK。",
-  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/v1.6-build39",
+  "build": 40,
+  "notes": "- 更新公告按当前版本汇总到最新版的更新记录，按版本分组，支持滚动查看。\n- 安装新版后自动清理应用缓存中的旧版 IPA，减少存储占用。",
+  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/v1.6-build40",
   "downloads": [
     {
       "abi": "ios",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/v1.6-build39/Sign-v1.6-build39-unsigned.ipa",
-      "sha256": "eb35934cbf4ed4f352dc17c8a6c5103aa8e0b417f75758b1573da20008f321bf"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/v1.6-build40/Sign-v1.6-build40-unsigned.ipa",
+      "sha256": "04d451adb14f7497c19f26c8d4b39513cad3f6b65fada51f916da38edb514758"
     }
   ],
-  "publishedAt": "2026-12-21T06:03:19.495041+00:00"
+  "publishedAt": "2026-12-21T06:43:17.375607+00:00"
 }
