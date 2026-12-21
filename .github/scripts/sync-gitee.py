@@ -164,6 +164,28 @@ def verify_public(url, expected, destination=None):
     raise RuntimeError('Too many public package redirects')
 
 
+def sync_history(client, platform):
+    history = json.loads(command('gh', 'api', f'repos/{GITHUB_REPO}/contents/{platform}-history.json?ref=main',
+                                 '-H', 'Accept: application/vnd.github.raw+json'))
+    assert history['schema'] == 1 and history['platform'] == platform
+    assert isinstance(history['releases'], list) and len(history['releases']) <= 1000
+    for entry in history['releases']:
+        version_key(entry)
+        assert entry['platform'] == platform and isinstance(entry['notes'], str) and len(entry['notes']) <= 20000
+    text = json.dumps(history, ensure_ascii=False, indent=2) + '\n'
+    assert len(text.encode()) <= 500000
+    name = platform + '-history.json'
+    remote = client.api('GET', '/contents/' + name + '?ref=master', optional=True)
+    if remote and base64.b64decode(remote['content']).decode() == text:
+        return
+    payload = dict(branch='master', message=f'Update {platform} release history',
+                   content=base64.b64encode(text.encode()).decode())
+    if remote:
+        payload['sha'] = remote['sha']
+    client.api('PUT' if remote else 'POST', '/contents/' + name, data=payload)
+    print(f'Gitee {platform}: release history synchronized', flush=True)
+
+
 def sync(platform):
     info = json.loads(command('gh', 'api', f'repos/{GITHUB_REPO}/contents/{platform}.json?ref=main',
                               '-H', 'Accept: application/vnd.github.raw+json'))
@@ -174,7 +196,7 @@ def sync(platform):
     assert len(info['notes']) <= 20000
     print(f'Gitee {platform}: checking {tag}', flush=True)
     client = Gitee()
-    remote = client.api('GET', '/contents/' + platform + '.json', optional=True)
+    remote = client.api('GET', '/contents/' + platform + '.json?ref=master', optional=True)
     if remote:
         current = json.loads(base64.b64decode(remote['content']))
         if version_key(current) > version_key(info):
@@ -214,11 +236,12 @@ def sync(platform):
             print(f'Gitee {platform}: verifying public download for {name}', flush=True)
             verify_public(url, item['sha256'])
             downloads.append(dict(abi=item['abi'], url=url, sha256=item['sha256']))
+    sync_history(client, platform)
     info['releaseURL'] = f'https://gitee.com/{GITEE_REPO}/releases/tag/{tag}'
     info['downloads'] = downloads
     text = json.dumps(info, ensure_ascii=False, indent=2) + '\n'
     # Re-read to avoid replacing a concurrently edited feed or a newer version.
-    remote = client.api('GET', '/contents/' + platform + '.json', optional=True)
+    remote = client.api('GET', '/contents/' + platform + '.json?ref=master', optional=True)
     if remote:
         if version_key(json.loads(base64.b64decode(remote['content']))) > version_key(info):
             print(f'Gitee {platform}: preserved newer version')

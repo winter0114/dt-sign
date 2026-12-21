@@ -19,7 +19,6 @@ jobs:
         with:
           fetch-depth: 0
       - name: Publish packages and update information
-        if: github.event_name != 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
