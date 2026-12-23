@@ -2,15 +2,15 @@
   "schema": 1,
   "platform": "ios",
   "version": "1.6",
-  "build": 40,
-  "notes": "- 更新公告按当前版本汇总到最新版的更新记录，按版本分组，支持滚动查看。\n- 安装新版后自动清理应用缓存中的旧版 IPA，减少存储占用。",
-  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/v1.6-build40",
+  "build": 41,
+  "notes": "- 更新管庄车站默认位置码。",
+  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/v1.6-build41",
   "downloads": [
     {
       "abi": "ios",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/v1.6-build40/Sign-v1.6-build40-unsigned.ipa",
-      "sha256": "04d451adb14f7497c19f26c8d4b39513cad3f6b65fada51f916da38edb514758"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/v1.6-build41/Sign-v1.6-build41-unsigned.ipa",
+      "sha256": "d3ef8f2940a89634d348ebb822b0220f810b8ebd0e5d204e85367d4aa94c59c1"
     }
   ],
-  "publishedAt": "2026-12-21T06:43:17.375607+00:00"
+  "publishedAt": "2026-12-23T09:16:21.271247+00:00"
 }
