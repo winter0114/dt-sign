@@ -2,25 +2,25 @@
   "schema": 1,
   "platform": "android",
   "version": "2.2",
-  "build": 30,
-  "notes": "- 新增加密设置导入导出（`SIGN1:` AES-256-GCM，Android 与 iOS 双端互通）。\n- 设置页点击底部版本号弹出隐藏菜单（导出设置 / 导入设置 / 检查更新）。\n- 本地位置码、值守码密码及定时任务存储升级为 AndroidKeyStore AES-GCM 加密（自动无感迁移旧数据），并关闭系统备份导出。\n- 新增值守计划本地定时通知提醒（仅早晚高峰值守与重大节日值守：开始前 10 分钟、结束后 5 分钟）。",
-  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/android-v2.2-build30",
+  "build": 31,
+  "notes": "- 导出设置成功弹窗提示文案调整为“配置代码已复制到剪贴板。”。",
+  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/android-v2.2-build31",
   "downloads": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build30/SubwaySign-Android-v2.2-build30-arm64-v8a.apk",
-      "sha256": "85d06705c3bec42b656f51c3426f8c103c76adb6649e12d1057e8d3e83792b6e"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build31/SubwaySign-Android-v2.2-build31-arm64-v8a.apk",
+      "sha256": "d23ef950a1acf45cd39ebb7dc64b295c6a388340b9d9660cbf0782fc84ff28f3"
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build30/SubwaySign-Android-v2.2-build30-armeabi-v7a.apk",
-      "sha256": "fe4d2f8f9b8089bd584d41f24a4032524006f7f465e85b8bbf0230721871656b"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build31/SubwaySign-Android-v2.2-build31-armeabi-v7a.apk",
+      "sha256": "15c22e85c60bb7cae66b575c83122fbccac32fa28617ebf01c9c275c6fda1bf3"
     },
     {
       "abi": "x86_64",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build30/SubwaySign-Android-v2.2-build30-x86_64.apk",
-      "sha256": "a127dce423191fc98d89092f7ff60688ddf661ce8355e6280115b165518aef91"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build31/SubwaySign-Android-v2.2-build31-x86_64.apk",
+      "sha256": "43e6ae091d32ab83d778b74bced7a49a9e982d4ac3ba3e70655fc0d31c1ee267"
     }
   ],
-  "publishedAt": "2026-12-24T22:17:54.623082+00:00"
+  "publishedAt": "2026-12-24T22:58:54.920588+00:00"
 }
