@@ -2,15 +2,15 @@
   "schema": 1,
   "platform": "ios",
   "version": "1.6",
-  "build": 41,
-  "notes": "- 更新管庄车站默认位置码。",
-  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/v1.6-build41",
+  "build": 42,
+  "notes": "- 位置码签到页面新增“扫一扫”功能，支持扫码提交并弹窗显示返回结果。\n- 上班打卡页面登录就绪后的“确认打卡”按钮文案简化为“打卡”。",
+  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/v1.6-build42",
   "downloads": [
     {
       "abi": "ios",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/v1.6-build41/Sign-v1.6-build41-unsigned.ipa",
-      "sha256": "d3ef8f2940a89634d348ebb822b0220f810b8ebd0e5d204e85367d4aa94c59c1"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/v1.6-build42/Sign-v1.6-build42-unsigned.ipa",
+      "sha256": "821104443fa5b0c35e7a1b826bd6de66528e0c28f6fd07b75f3c81394ebdf3dc"
     }
   ],
-  "publishedAt": "2026-12-23T09:16:21.271247+00:00"
+  "publishedAt": "2026-12-24T08:45:32.032397+00:00"
 }
