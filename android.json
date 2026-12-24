@@ -2,25 +2,25 @@
   "schema": 1,
   "platform": "android",
   "version": "2.2",
-  "build": 29,
-  "notes": "- 位置码签到页面新增“扫一扫”功能，支持扫码提交并弹窗显示返回结果。\n- 上班打卡页面登录就绪后的“确认打卡”按钮文案简化为“打卡”。\n- 设置页面各折叠项改为独立保存按钮，移除底部总保存按钮。",
-  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/android-v2.2-build29",
+  "build": 30,
+  "notes": "- 新增加密设置导入导出（`SIGN1:` AES-256-GCM，Android 与 iOS 双端互通）。\n- 设置页点击底部版本号弹出隐藏菜单（导出设置 / 导入设置 / 检查更新）。\n- 本地位置码、值守码密码及定时任务存储升级为 AndroidKeyStore AES-GCM 加密（自动无感迁移旧数据），并关闭系统备份导出。\n- 新增值守计划本地定时通知提醒（仅早晚高峰值守与重大节日值守：开始前 10 分钟、结束后 5 分钟）。",
+  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/android-v2.2-build30",
   "downloads": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build29/SubwaySign-Android-v2.2-build29-arm64-v8a.apk",
-      "sha256": "5a3dc0bdc032f9d88bae0e902580097014d968eaa401adabea7b700b982f4dd1"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build30/SubwaySign-Android-v2.2-build30-arm64-v8a.apk",
+      "sha256": "85d06705c3bec42b656f51c3426f8c103c76adb6649e12d1057e8d3e83792b6e"
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build29/SubwaySign-Android-v2.2-build29-armeabi-v7a.apk",
-      "sha256": "a12a8bae930e8e629a60019d86af40c16b308d3f0f6965eb5e83ccf658cc4af2"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build30/SubwaySign-Android-v2.2-build30-armeabi-v7a.apk",
+      "sha256": "fe4d2f8f9b8089bd584d41f24a4032524006f7f465e85b8bbf0230721871656b"
     },
     {
       "abi": "x86_64",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build29/SubwaySign-Android-v2.2-build29-x86_64.apk",
-      "sha256": "9454411db8e2ffb4d540669291b6c05f0f26af22096d0a3712c405af4e17b075"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build30/SubwaySign-Android-v2.2-build30-x86_64.apk",
+      "sha256": "a127dce423191fc98d89092f7ff60688ddf661ce8355e6280115b165518aef91"
     }
   ],
-  "publishedAt": "2026-12-24T10:17:24.536934+00:00"
+  "publishedAt": "2026-12-24T22:17:54.623082+00:00"
 }
