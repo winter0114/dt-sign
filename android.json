@@ -2,25 +2,25 @@
   "schema": 1,
   "platform": "android",
   "version": "2.2",
-  "build": 28,
-  "notes": "- 更新管庄车站默认位置码。",
-  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/android-v2.2-build28",
+  "build": 29,
+  "notes": "- 位置码签到页面新增“扫一扫”功能，支持扫码提交并弹窗显示返回结果。\n- 上班打卡页面登录就绪后的“确认打卡”按钮文案简化为“打卡”。\n- 设置页面各折叠项改为独立保存按钮，移除底部总保存按钮。",
+  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/android-v2.2-build29",
   "downloads": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build28/SubwaySign-Android-v2.2-build28-arm64-v8a.apk",
-      "sha256": "508c6327ed5335c9d51562ef7289ea4bcec17acb9423a469d6be18edb7652643"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build29/SubwaySign-Android-v2.2-build29-arm64-v8a.apk",
+      "sha256": "5a3dc0bdc032f9d88bae0e902580097014d968eaa401adabea7b700b982f4dd1"
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build28/SubwaySign-Android-v2.2-build28-armeabi-v7a.apk",
-      "sha256": "3fa40eaaa20d3b4f4c860471fce60aadae5d8328c34c7d1b87efb0db203d1811"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build29/SubwaySign-Android-v2.2-build29-armeabi-v7a.apk",
+      "sha256": "a12a8bae930e8e629a60019d86af40c16b308d3f0f6965eb5e83ccf658cc4af2"
     },
     {
       "abi": "x86_64",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build28/SubwaySign-Android-v2.2-build28-x86_64.apk",
-      "sha256": "fb87d1511d6b5ba5daf0f96478cf1648c2f71b58e0ddeeba311887282f52a174"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build29/SubwaySign-Android-v2.2-build29-x86_64.apk",
+      "sha256": "9454411db8e2ffb4d540669291b6c05f0f26af22096d0a3712c405af4e17b075"
     }
   ],
-  "publishedAt": "2026-12-23T09:04:55.299679+00:00"
+  "publishedAt": "2026-12-24T10:17:24.536934+00:00"
 }
