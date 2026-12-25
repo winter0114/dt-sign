@@ -107,6 +107,8 @@ class Gitee:
             status = result.stdout.strip()
             if status == '429' or status.startswith('5'):
                 raise GiteeTemporaryError(f'Gitee {method} {path}: HTTP {status}')
+            if status == '204':
+                return None
             if status not in ('200', '201'):
                 raise RuntimeError(f'Gitee {method} {path}: HTTP {status}')
             if not body.is_file() or body.stat().st_size > 100_000:
@@ -135,7 +137,11 @@ def upload_package(client, rid, name, package):
             time.sleep(3 * (attempt + 1))
 
 
-def verify_public(url, expected, destination=None):
+class GiteeHashMismatchError(RuntimeError):
+    pass
+
+
+def _verify_public_once(url, expected, destination=None):
     # No Gitee or GitHub publishing credentials are used for this check.
     digest = hashlib.sha256()
     size = 0
@@ -143,12 +149,18 @@ def verify_public(url, expected, destination=None):
     for _ in range(9):
         parsed = urlparse(target)
         assert parsed.scheme == 'https' and not parsed.username and not parsed.password
-        response = requests.get(target, stream=True, timeout=(20, 300), allow_redirects=False)
+        try:
+            response = requests.get(target, stream=True, timeout=(20, 300), allow_redirects=False)
+        except requests.RequestException as error:
+            raise GiteeTemporaryError(f'Gitee public download error ({type(error).__name__})') from None
         if response.status_code in (301, 302, 303, 307, 308):
             from urllib.parse import urljoin
             target = urljoin(target, response.headers['Location'])
             response.close()
             continue
+        if response.status_code == 429 or response.status_code >= 500:
+            response.close()
+            raise GiteeTemporaryError(f'Gitee public download HTTP {response.status_code}')
         assert response.status_code == 200, 'Gitee package is not publicly downloadable'
         try:
             for block in response.iter_content(1024 * 1024):
@@ -157,11 +169,28 @@ def verify_public(url, expected, destination=None):
                 digest.update(block)
                 if destination is not None:
                     destination.write(block)
+        except requests.RequestException as error:
+            raise GiteeTemporaryError(f'Gitee public download interrupted ({type(error).__name__})') from None
         finally:
             response.close()
-        assert size > 4 and digest.hexdigest() == expected.lower(), 'Gitee package hash mismatch'
+        if size <= 4 or digest.hexdigest() != expected.lower():
+            raise GiteeHashMismatchError('Gitee package hash mismatch')
         return
     raise RuntimeError('Too many public package redirects')
+
+
+def verify_public(url, expected, destination=None):
+    for attempt in range(3):
+        if destination is not None:
+            destination.seek(0)
+            destination.truncate()
+        try:
+            return _verify_public_once(url, expected, destination=destination)
+        except GiteeTemporaryError as error:
+            if attempt == 2:
+                raise
+            print(f'{error}; retry {attempt + 2}/3', flush=True)
+            time.sleep(3 * (attempt + 1))
 
 
 def sync_history(client, platform):
@@ -222,19 +251,35 @@ def sync(platform):
             assert source.path == f'/{GITHUB_REPO}/releases/download/{tag}/{name}' and not source.query
             assert re.fullmatch(r'[A-Za-z0-9._-]+\.(ipa|apk)', name)
             assert re.fullmatch(r'[0-9a-fA-F]{64}', item['sha256'])
-            asset = next((asset for asset in assets if asset['name'] == name), None)
-            if not asset:
-                command('gh', 'release', 'download', tag, '--repo', GITHUB_REPO, '--pattern', name, '--dir', temporary)
+            def fetch_and_upload():
+                command('gh', 'release', 'download', tag, '--repo', GITHUB_REPO, '--pattern', name, '--dir', temporary, '--clobber')
                 package = Path(temporary) / name
                 assert hashlib.sha256(package.read_bytes()).hexdigest() == item['sha256'].lower()
                 assert package.stat().st_size <= 100 * 1024 * 1024, 'Gitee attachment exceeds 100 MiB'
                 print(f'Gitee {platform}: uploading {name} ({package.stat().st_size} bytes)', flush=True)
-                asset = upload_package(client, rid, name, package)
+                return upload_package(client, rid, name, package)
+
+            asset = next((asset for asset in assets if asset['name'] == name), None)
+            reused_existing = asset is not None
+            if not asset:
+                asset = fetch_and_upload()
             aid = asset['id']
             assert type(aid) is int and aid > 0
             url = f'{API}/releases/{rid}/attach_files/{aid}/download'
             print(f'Gitee {platform}: verifying public download for {name}', flush=True)
-            verify_public(url, item['sha256'])
+            try:
+                verify_public(url, item['sha256'])
+            except GiteeHashMismatchError:
+                if not reused_existing:
+                    raise
+                print(f'Gitee {platform}: replacing corrupted attachment {name}', flush=True)
+                client.api('DELETE', f'/releases/{rid}/attach_files/{aid}')
+                asset = fetch_and_upload()
+                aid = asset['id']
+                assert type(aid) is int and aid > 0
+                url = f'{API}/releases/{rid}/attach_files/{aid}/download'
+                print(f'Gitee {platform}: verifying public download for {name}', flush=True)
+                verify_public(url, item['sha256'])
             downloads.append(dict(abi=item['abi'], url=url, sha256=item['sha256']))
     sync_history(client, platform)
     info['releaseURL'] = f'https://gitee.com/{GITEE_REPO}/releases/tag/{tag}'
