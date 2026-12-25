@@ -5,6 +5,12 @@
     {
       "platform": "android",
       "version": "2.2",
+      "build": 32,
+      "notes": "- 打卡登录方式新增「OA 登录」，支持图形验证码弹窗与 Token 自动复用。\n- 优化打卡账号触发登录接口地址。"
+    },
+    {
+      "platform": "android",
+      "version": "2.2",
       "build": 31,
       "notes": "- 导出设置成功弹窗提示文案调整为“配置代码已复制到剪贴板。”。"
     },

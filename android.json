@@ -2,25 +2,25 @@
   "schema": 1,
   "platform": "android",
   "version": "2.2",
-  "build": 31,
-  "notes": "- 导出设置成功弹窗提示文案调整为“配置代码已复制到剪贴板。”。",
-  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/android-v2.2-build31",
+  "build": 32,
+  "notes": "- 打卡登录方式新增「OA 登录」，支持图形验证码弹窗与 Token 自动复用。\n- 优化打卡账号触发登录接口地址。",
+  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/android-v2.2-build32",
   "downloads": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build31/SubwaySign-Android-v2.2-build31-arm64-v8a.apk",
-      "sha256": "d23ef950a1acf45cd39ebb7dc64b295c6a388340b9d9660cbf0782fc84ff28f3"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build32/SubwaySign-Android-v2.2-build32-arm64-v8a.apk",
+      "sha256": "7cc1d82530f651719dcd0e8322f9641d3f5c229bb5491d5fdc69b451aab8e980"
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build31/SubwaySign-Android-v2.2-build31-armeabi-v7a.apk",
-      "sha256": "15c22e85c60bb7cae66b575c83122fbccac32fa28617ebf01c9c275c6fda1bf3"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build32/SubwaySign-Android-v2.2-build32-armeabi-v7a.apk",
+      "sha256": "23296ef92336c49bf5515d1ea2de39b0eb2a6bf64f102e6dc685705c6a38f401"
     },
     {
       "abi": "x86_64",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build31/SubwaySign-Android-v2.2-build31-x86_64.apk",
-      "sha256": "43e6ae091d32ab83d778b74bced7a49a9e982d4ac3ba3e70655fc0d31c1ee267"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build32/SubwaySign-Android-v2.2-build32-x86_64.apk",
+      "sha256": "2339ee290ab0093c3d8536ec3c49d1ae0a4cc398afb5bd43b0f7c3f608e298e7"
     }
   ],
-  "publishedAt": "2026-12-24T22:58:54.920588+00:00"
+  "publishedAt": "2026-12-25T05:42:23.353965+00:00"
 }
