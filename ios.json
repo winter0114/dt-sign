@@ -2,15 +2,15 @@
   "schema": 1,
   "platform": "ios",
   "version": "1.6",
-  "build": 47,
-  "notes": "- 打卡登录方式新增「OA 登录」，支持图形验证码弹窗与 Token 自动复用。\n- 优化打卡账号触发登录接口地址。",
-  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/v1.6-build47",
+  "build": 48,
+  "notes": "- 打卡登录方式新增「OA 登录」，支持图形验证码弹窗与 Token 自动复用。\n- 修复打卡账号自动登录与获取打卡账号二维码使用服务端签发标识的问题。",
+  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/v1.6-build48",
   "downloads": [
     {
       "abi": "ios",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/v1.6-build47/Sign-v1.6-build47-unsigned.ipa",
-      "sha256": "46eb22f6d15953173bdc0cc9bd6c3fa179a15bbce3b88ca754482d67a3a6e68c"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/v1.6-build48/Sign-v1.6-build48-unsigned.ipa",
+      "sha256": "74e95f5af56dabdc058869b45a7c7a1cf6f64f3b4744e28cbdb1cf0e7261e7f1"
     }
   ],
-  "publishedAt": "2026-12-25T05:57:31.475203+00:00"
+  "publishedAt": "2026-12-25T07:03:44.186201+00:00"
 }
