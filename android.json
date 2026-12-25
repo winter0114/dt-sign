@@ -2,25 +2,25 @@
   "schema": 1,
   "platform": "android",
   "version": "2.2",
-  "build": 33,
-  "notes": "- 打卡登录方式新增「OA 登录」，支持图形验证码弹窗与 Token 自动复用。\n- 修复打卡账号自动登录使用服务端签发标识的问题。",
-  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/android-v2.2-build33",
+  "build": 34,
+  "notes": "- 值守码签退提醒升级：早晚高峰与重大节日值守结束后若未签退，每 5 分钟提醒一次，签退后自动销毁后续提醒。",
+  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/android-v2.2-build34",
   "downloads": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build33/SubwaySign-Android-v2.2-build33-arm64-v8a.apk",
-      "sha256": "ed8c7e9af940cbcd2ce59fa5610a64cf442a03f99ecc8ddaed2da124cf79c8f6"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build34/SubwaySign-Android-v2.2-build34-arm64-v8a.apk",
+      "sha256": "c13ddb4cfaec2ad6233e1d4b36d7dec8b3d6b897ae5b286a78f6cfb59f4e928e"
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build33/SubwaySign-Android-v2.2-build33-armeabi-v7a.apk",
-      "sha256": "e0d4ff5669c2172037aa526675a6aeac33127707473320c178006b0037a3830a"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build34/SubwaySign-Android-v2.2-build34-armeabi-v7a.apk",
+      "sha256": "aa7bf2c394d62f83cbc227e2b5622c6592aba4b3427d99e40c8bfae1e3c1eb3f"
     },
     {
       "abi": "x86_64",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build33/SubwaySign-Android-v2.2-build33-x86_64.apk",
-      "sha256": "e5fb113394da211d366791fe3fbc988bd61d92e9590519c4875ff5c99b97d120"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build34/SubwaySign-Android-v2.2-build34-x86_64.apk",
+      "sha256": "5e57ce7762043258225eaa8251afe76d0e2438181a055bdc0e7534911420ba63"
     }
   ],
-  "publishedAt": "2026-12-25T07:08:20.869215+00:00"
+  "publishedAt": "2026-12-25T13:32:27.627763+00:00"
 }
