@@ -2,15 +2,15 @@
   "schema": 1,
   "platform": "ios",
   "version": "1.6",
-  "build": 49,
-  "notes": "- 值守码签退提醒升级：早晚高峰与重大节日值守结束后若未签退，每 5 分钟提醒一次，签退后自动销毁后续提醒。\n- iOS 26 以下系统升级仿玻璃清透半透明卡片与输入框视觉效果。\n- 移除「其他」页中的「获取打卡账号」功能。",
-  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/v1.6-build49",
+  "build": 50,
+  "notes": "- 修复 iOS 26 及以上系统液态玻璃按钮与下拉选项只有点击文字才能触发的问题，现已支持整块按钮区域触控并带有原生液态玻璃交互反馈。",
+  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/v1.6-build50",
   "downloads": [
     {
       "abi": "ios",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/v1.6-build49/Sign-v1.6-build49-unsigned.ipa",
-      "sha256": "bc4d88b59f64d3b7e5583eca228b2598730e796fd3d1bcf53c4c79eb289a9a22"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/v1.6-build50/Sign-v1.6-build50-unsigned.ipa",
+      "sha256": "a77e606a522058ab0fb7a97886944e00064ad9b033938a1f18df5284d669fbdd"
     }
   ],
-  "publishedAt": "2026-12-25T13:29:25.485718+00:00"
+  "publishedAt": "2026-12-25T15:25:24.561506+00:00"
 }
