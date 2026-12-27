@@ -2,15 +2,15 @@
   "schema": 1,
   "platform": "ios",
   "version": "1.6",
-  "build": 51,
-  "notes": "- 升级倒班日历小组件刷新机制：预生成未来 7 天零点切日时间线，每天 00:00 准时切换班次与跨月日历，新增小号（今日速览）、中号（一周排班）尺寸及点击小组件直达页面。\n- 优化倒班日历功能：支持点击任意日期查看全部班组排班与农历节假日（含除夕识别）、当月各班次天数统计、常用排班模板快速套用，并纳入加密配置导入导出。",
-  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/v1.6-build51",
+  "build": 52,
+  "notes": "- 修复巨魔（TrollStore）与证书签名安装下倒班日历小组件无法同步刷新或预览空白的问题：打包内置 App Group 共享权限，自动适配改包名/描述文件及个人证书共享存储。\n- 优化倒班日历小组件内存占用与渲染稳定性，保留小 / 中 / 大三尺寸与零点自动切日。",
+  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/v1.6-build52",
   "downloads": [
     {
       "abi": "ios",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/v1.6-build51/Sign-v1.6-build51-unsigned.ipa",
-      "sha256": "4c41816621cef208f05806ab405838095c840f7590afc6714274bc165deae4c2"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/v1.6-build52/Sign-v1.6-build52-unsigned.ipa",
+      "sha256": "bbabbe1c74996bd7f69e4d1179009340c9f561f578e58e44eef58517d7a0ae49"
     }
   ],
-  "publishedAt": "2026-12-26T23:48:22.688579+00:00"
+  "publishedAt": "2026-12-27T00:32:05.154891+00:00"
 }
