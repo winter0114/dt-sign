@@ -2,25 +2,25 @@
   "schema": 1,
   "platform": "android",
   "version": "2.2",
-  "build": 34,
-  "notes": "- 值守码签退提醒升级：早晚高峰与重大节日值守结束后若未签退，每 5 分钟提醒一次，签退后自动销毁后续提醒。",
-  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/android-v2.2-build34",
+  "build": 35,
+  "notes": "- 新增扫码添加位置码车站功能（替代原手动填写自定义位置码）：在设置页点击「扫码添加车站」即可识别二维码并自动查询完整车站名加入列表。\n- 支持「启用覆盖默认车站列表」开关：默认关闭时在内置车站列表后继续追加扫码车站，开启后仅显示已扫码添加的车站，并支持单条移除与一键清空。",
+  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/android-v2.2-build35",
   "downloads": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build34/SubwaySign-Android-v2.2-build34-arm64-v8a.apk",
-      "sha256": "c13ddb4cfaec2ad6233e1d4b36d7dec8b3d6b897ae5b286a78f6cfb59f4e928e"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build35/SubwaySign-Android-v2.2-build35-arm64-v8a.apk",
+      "sha256": "898adb5d26361b37cf74c6b8980ed579d5fa2518203b445fe7e0e5e0b8873fae"
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build34/SubwaySign-Android-v2.2-build34-armeabi-v7a.apk",
-      "sha256": "aa7bf2c394d62f83cbc227e2b5622c6592aba4b3427d99e40c8bfae1e3c1eb3f"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build35/SubwaySign-Android-v2.2-build35-armeabi-v7a.apk",
+      "sha256": "739ed27f97483a9b300ef8546ae8be4fc6c82169c505cd8e3db48db50103f2d6"
     },
     {
       "abi": "x86_64",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build34/SubwaySign-Android-v2.2-build34-x86_64.apk",
-      "sha256": "5e57ce7762043258225eaa8251afe76d0e2438181a055bdc0e7534911420ba63"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build35/SubwaySign-Android-v2.2-build35-x86_64.apk",
+      "sha256": "af04dfaa4dc38da5a007b08853abab1530d459400a2bea92cc541d5158bb7708"
     }
   ],
-  "publishedAt": "2026-12-25T13:32:27.627763+00:00"
+  "publishedAt": "2026-12-27T14:16:32.960420+00:00"
 }
