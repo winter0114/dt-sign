@@ -2,25 +2,25 @@
   "schema": 1,
   "platform": "android",
   "version": "2.2",
-  "build": 38,
-  "notes": "- 升级设置导入导出：由剪贴板复制粘贴改为加密配置文件（`.signcfg`）导入导出，避免配置内容较长时被系统剪贴板截断，双端完全互通。\n- 优化「位置码车站」扫码添加：当二维码未返回车站名称时不再报错，自动弹窗提示输入自定义车站名称。\n- 优化早晚高峰及重大节日值守提醒：计划结束后未签退调整为仅在结束后 5 分钟提醒一次，避免重复打扰。\n- 升级「车站位置信息」：扫码添加位置码车站时自动查询系统经纬度，若缺少经纬度则自动加入列表，点击即可弹窗填写。\n- 优化位置码「扫一扫」：自动识别包含 `{sign}` 的二维码并匹配对应扫码接口，其余二维码保持原有逻辑。\n- 调整「地铁e学设置」至地铁e学页面右上角齿轮按钮（与 iOS 一致），并去除全应用界面与通知中的 Emoji 表情。",
-  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/android-v2.2-build38",
+  "build": 39,
+  "notes": "- 「位置码车站」新增「从相册批量导入」功能：支持一次勾选多张车站二维码图片批量识别添加（自动跳过重复、未命名二维码依次弹窗命名，缺少默认坐标自动加入车站位置信息）。\n- 调整设置页面结构：将「车站位置信息」移动至「位置码车站」正下方，配置流程更顺畅。\n- 优化「上班打卡」登录按钮显示：未登录时显示「登录」，请求过程中显示「登录中」，并增加经纬度有效范围校验。\n- 全面优化稳定性与细节：支持同名位置码车站按 UUID 区分、登录凭证失效自动重登重试、自定义坐标兜底回退、跨平台 `.signcfg` 配置无损互导、屏幕旋转页面恢复及 Release 包网络日志收敛。",
+  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/android-v2.2-build39",
   "downloads": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build38/SubwaySign-Android-v2.2-build38-arm64-v8a.apk",
-      "sha256": "03be95fa6384287e695b4ab35462cc842071dfe9ee3df84e7a5aa96d9f58ffe3"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build39/SubwaySign-Android-v2.2-build39-arm64-v8a.apk",
+      "sha256": "bc82053ad1862f9f1ee5f247606e2d9e10cdda2fb42964090d6bea8d4240ff05"
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build38/SubwaySign-Android-v2.2-build38-armeabi-v7a.apk",
-      "sha256": "eab5ae68a0643fe24f99a3ada98762d674bd2012e634eb77eb7f54f63c9c1744"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build39/SubwaySign-Android-v2.2-build39-armeabi-v7a.apk",
+      "sha256": "dfdb24ca59c7c85e51ff893df9afa9a89d9962c86ada4c2a3ed340450b7b0c3b"
     },
     {
       "abi": "x86_64",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build38/SubwaySign-Android-v2.2-build38-x86_64.apk",
-      "sha256": "ab0f968a89ec9b4d0d89be26b040f18f81694e00fd2485a1f7b6b43da7ac02ea"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build39/SubwaySign-Android-v2.2-build39-x86_64.apk",
+      "sha256": "530fb9136743ee1a7ebc73845dbff0169fba2af5ee92dfa276fa44870a48caf7"
     }
   ],
-  "publishedAt": "2026-12-29T02:16:03.627122+00:00"
+  "publishedAt": "2026-12-29T12:09:55.457890+00:00"
 }
