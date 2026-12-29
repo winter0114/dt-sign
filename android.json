@@ -2,25 +2,25 @@
   "schema": 1,
   "platform": "android",
   "version": "2.2",
-  "build": 36,
-  "notes": "- 优化早晚高峰及重大节日值守提醒：计划结束后未签退调整为仅在结束后 5 分钟提醒一次，避免重复打扰。\n- 升级「车站位置信息」（原位置码经纬度）：扫码添加位置码车站时自动查询系统经纬度，若该站缺少经纬度则自动加入列表，点击即可弹窗填写经度、纬度。\n- 优化位置码「扫一扫」：自动识别包含 `{sign}` 的二维码并匹配对应扫码接口，其余二维码保持原有逻辑。\n- 调整「地铁e学设置」至地铁e学页面右上角齿轮按钮（与 iOS 一致），并去除全应用界面与通知中的 Emoji 表情。",
-  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/android-v2.2-build36",
+  "build": 37,
+  "notes": "- 优化「位置码车站」扫码添加：当二维码未返回车站名称时不再报错，自动弹窗提示输入自定义车站名称。\n- 优化早晚高峰及重大节日值守提醒：计划结束后未签退调整为仅在结束后 5 分钟提醒一次，避免重复打扰。\n- 升级「车站位置信息」：扫码添加位置码车站时自动查询系统经纬度，若缺少经纬度则自动加入列表，点击即可弹窗填写。\n- 优化位置码「扫一扫」：自动识别包含 `{sign}` 的二维码并匹配对应扫码接口，其余二维码保持原有逻辑。\n- 调整「地铁e学设置」至地铁e学页面右上角齿轮按钮（与 iOS 一致），并去除全应用界面与通知中的 Emoji 表情。",
+  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/android-v2.2-build37",
   "downloads": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build36/SubwaySign-Android-v2.2-build36-arm64-v8a.apk",
-      "sha256": "a5075f9b23cfe3b469a074293a2579e7805c9ce73fd6776145cfba66d614e982"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build37/SubwaySign-Android-v2.2-build37-arm64-v8a.apk",
+      "sha256": "160b63ddefb247e44e3023f8950ed50d59a2c44db01b04015901dac9c1e58d2e"
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build36/SubwaySign-Android-v2.2-build36-armeabi-v7a.apk",
-      "sha256": "5403c00874f413780c847fde03db3ca8a08b9bd4c0a33d2b58569250813f0f0f"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build37/SubwaySign-Android-v2.2-build37-armeabi-v7a.apk",
+      "sha256": "7ab77770a71482dccaf0e13fcf1d17d501a9b07c95a2550281129750fe299a98"
     },
     {
       "abi": "x86_64",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build36/SubwaySign-Android-v2.2-build36-x86_64.apk",
-      "sha256": "b257d112cc812e72290c75634d1b7c694c65eee3c3acdfda22c0c89e7a5c1c7f"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build37/SubwaySign-Android-v2.2-build37-x86_64.apk",
+      "sha256": "c0e9a8911e24f79f84a7e511171d3e200f5b83b42f2be415d94db418cc66547f"
     }
   ],
-  "publishedAt": "2026-12-29T01:50:42.857223+00:00"
+  "publishedAt": "2026-12-29T01:57:24.916152+00:00"
 }
