@@ -2,15 +2,15 @@
   "schema": 1,
   "platform": "ios",
   "version": "1.6",
-  "build": 55,
-  "notes": "- 优化早晚高峰及重大节日值守提醒：计划结束后未签退调整为仅在结束后 5 分钟提醒一次，避免重复打扰。\n- 升级「车站位置信息」（原位置码车站位置）：扫码添加位置码车站时自动查询系统经纬度，若该站缺少经纬度则自动加入列表，点击即可弹窗填写经度、纬度。\n- 优化位置码「扫一扫」：自动识别包含 `{sign}` 的二维码并匹配对应扫码接口，其余二维码保持原有逻辑。",
-  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/v1.6-build55",
+  "build": 56,
+  "notes": "- 优化「位置码车站」扫码添加：当二维码未返回车站名称时不再报错，自动弹窗提示输入自定义车站名称。\n- 优化早晚高峰及重大节日值守提醒：计划结束后未签退调整为仅在结束后 5 分钟提醒一次，避免重复打扰。\n- 升级「车站位置信息」：扫码添加位置码车站时自动查询系统经纬度，若缺少经纬度则自动加入列表，点击即可弹窗填写。\n- 优化位置码「扫一扫」：自动识别包含 `{sign}` 的二维码并匹配对应扫码接口，其余二维码保持原有逻辑。",
+  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/v1.6-build56",
   "downloads": [
     {
       "abi": "ios",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/v1.6-build55/Sign-v1.6-build55-unsigned.ipa",
-      "sha256": "65ff107ab69bcab442b115081df03f1e88e816713983adc5ec7f7eb099e8601a"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/v1.6-build56/Sign-v1.6-build56-unsigned.ipa",
+      "sha256": "28f3d580bfaf15bc64190f31a8cf178617d887e4c822e1c260a868823aad24ba"
     }
   ],
-  "publishedAt": "2026-12-29T01:34:00.135663+00:00"
+  "publishedAt": "2026-12-29T01:54:56.921265+00:00"
 }
