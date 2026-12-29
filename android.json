@@ -2,25 +2,25 @@
   "schema": 1,
   "platform": "android",
   "version": "2.2",
-  "build": 35,
-  "notes": "- 新增扫码添加位置码车站功能（替代原手动填写自定义位置码）：在设置页点击「扫码添加车站」即可识别二维码并自动查询完整车站名加入列表。\n- 支持「启用覆盖默认车站列表」开关：默认关闭时在内置车站列表后继续追加扫码车站，开启后仅显示已扫码添加的车站，并支持单条移除与一键清空。",
-  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/android-v2.2-build35",
+  "build": 36,
+  "notes": "- 优化早晚高峰及重大节日值守提醒：计划结束后未签退调整为仅在结束后 5 分钟提醒一次，避免重复打扰。\n- 升级「车站位置信息」（原位置码经纬度）：扫码添加位置码车站时自动查询系统经纬度，若该站缺少经纬度则自动加入列表，点击即可弹窗填写经度、纬度。\n- 优化位置码「扫一扫」：自动识别包含 `{sign}` 的二维码并匹配对应扫码接口，其余二维码保持原有逻辑。\n- 调整「地铁e学设置」至地铁e学页面右上角齿轮按钮（与 iOS 一致），并去除全应用界面与通知中的 Emoji 表情。",
+  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/android-v2.2-build36",
   "downloads": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build35/SubwaySign-Android-v2.2-build35-arm64-v8a.apk",
-      "sha256": "898adb5d26361b37cf74c6b8980ed579d5fa2518203b445fe7e0e5e0b8873fae"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build36/SubwaySign-Android-v2.2-build36-arm64-v8a.apk",
+      "sha256": "a5075f9b23cfe3b469a074293a2579e7805c9ce73fd6776145cfba66d614e982"
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build35/SubwaySign-Android-v2.2-build35-armeabi-v7a.apk",
-      "sha256": "739ed27f97483a9b300ef8546ae8be4fc6c82169c505cd8e3db48db50103f2d6"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build36/SubwaySign-Android-v2.2-build36-armeabi-v7a.apk",
+      "sha256": "5403c00874f413780c847fde03db3ca8a08b9bd4c0a33d2b58569250813f0f0f"
     },
     {
       "abi": "x86_64",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build35/SubwaySign-Android-v2.2-build35-x86_64.apk",
-      "sha256": "af04dfaa4dc38da5a007b08853abab1530d459400a2bea92cc541d5158bb7708"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/android-v2.2-build36/SubwaySign-Android-v2.2-build36-x86_64.apk",
+      "sha256": "b257d112cc812e72290c75634d1b7c694c65eee3c3acdfda22c0c89e7a5c1c7f"
     }
   ],
-  "publishedAt": "2026-12-27T14:16:32.960420+00:00"
+  "publishedAt": "2026-12-29T01:50:42.857223+00:00"
 }
