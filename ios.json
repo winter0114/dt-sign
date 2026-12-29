@@ -2,15 +2,15 @@
   "schema": 1,
   "platform": "ios",
   "version": "1.6",
-  "build": 54,
-  "notes": "- 新增扫码添加位置码车站功能（替代原手动填写自定义位置码）：在设置页点击「扫码添加车站」即可识别二维码并自动查询完整车站名加入列表。\n- 支持「启用覆盖默认车站列表」开关：默认关闭时在内置车站列表后继续追加扫码车站，开启后仅显示已扫码添加的车站，并支持单条移除与一键清空。",
-  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/v1.6-build54",
+  "build": 55,
+  "notes": "- 优化早晚高峰及重大节日值守提醒：计划结束后未签退调整为仅在结束后 5 分钟提醒一次，避免重复打扰。\n- 升级「车站位置信息」（原位置码车站位置）：扫码添加位置码车站时自动查询系统经纬度，若该站缺少经纬度则自动加入列表，点击即可弹窗填写经度、纬度。\n- 优化位置码「扫一扫」：自动识别包含 `{sign}` 的二维码并匹配对应扫码接口，其余二维码保持原有逻辑。",
+  "releaseURL": "https://github.com/winter0114/dt-sign/releases/tag/v1.6-build55",
   "downloads": [
     {
       "abi": "ios",
-      "url": "https://github.com/winter0114/dt-sign/releases/download/v1.6-build54/Sign-v1.6-build54-unsigned.ipa",
-      "sha256": "9fbfd5dd2d4db7791f3dd5e9e681f0324180126e7af07b85ed1145bf20c29581"
+      "url": "https://github.com/winter0114/dt-sign/releases/download/v1.6-build55/Sign-v1.6-build55-unsigned.ipa",
+      "sha256": "65ff107ab69bcab442b115081df03f1e88e816713983adc5ec7f7eb099e8601a"
     }
   ],
-  "publishedAt": "2026-12-27T14:32:47.944650+00:00"
+  "publishedAt": "2026-12-29T01:34:00.135663+00:00"
 }
